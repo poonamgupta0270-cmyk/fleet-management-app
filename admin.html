@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fleet Management - Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Fleet Management - Admin</h1>
+    <div class="nav-controls">
+      <!-- Filters in navbar -->
+      <select id="navCategoryFilter">
+        <option value="All">All Categories</option>
+        <option value="Auto">Auto</option>
+        <option value="Car">Car</option>
+        <option value="Truck">Truck</option>
+        <option value="Bus">Bus</option>
+      </select>
+
+      <select id="navAvailabilityFilter">
+        <option value="All">All Availability</option>
+        <option value="Available">Available</option>
+        <option value="Unavailable">Unavailable</option>
+      </select>
+
+      <button id="clearFilters" class="small-btn">Clear Filter</button>
+    </div>
+  </header>
+
+  <main class="container admin-grid">
+    <!-- Sidebar: Fleet Form -->
+    <aside class="sidebar card">
+      <h2>Add Fleet</h2>
+      <label>Reg No of Vehicle</label>
+      <input id="regNo" placeholder="ABC-123" />
+
+      <label>Category</label>
+      <select id="category">
+        <option value="Auto">Auto</option>
+        <option value="Car">Car</option>
+        <option value="Truck">Truck</option>
+        <option value="Bus">Bus</option>
+      </select>
+
+      <label>Driver Name</label>
+      <input id="driver" placeholder="Driver name" />
+
+      <label>Is Available</label>
+      <select id="isAvailable">
+        <option value="Available">Available</option>
+        <option value="Unavailable">Unavailable</option>
+      </select>
+
+      <button id="addFleetBtn" class="button">Add Fleet</button>
+    </aside>
+
+    <!-- Main content area -->
+    <section class="main-content">
+      <h2>Vehicles</h2>
+      <div id="cardsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fleet Management - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="center-vertical container">
+    <div class="card small-card">
+      <h2>Fleet Management - Login</h2>
+
+      <label>Email</label>
+      <input id="email" type="email" placeholder="admin@gmail.com" />
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="admin1234" />
+
+      <button id="loginBtn" class="button">Login</button>
+
+      <p class="muted">Valid credentials: <strong>admin@gmail.com</strong> / <strong>admin1234</strong></p>
+    </div>
+  </main>
+
+  <script>
+    // Simple login validation. On success, alert and navigate to admin.html
+    document.getElementById('loginBtn').addEventListener('click', function () {
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value;
+
+      if (email === 'admin@gmail.com' && pass === 'admin1234') {
+        alert('Login success');
+        // redirect to admin page
+        window.location.href = 'admin.html';
+      } else {
+        alert('Wrong email or password');
+      }
+    });
+  </script>
+</body>
+</html>

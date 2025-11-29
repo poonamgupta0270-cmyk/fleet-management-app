@@ -1,0 +1,83 @@
+/* styles.css - Minimal, clean styling for the evaluation */
+
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --accent: #2b6df6;
+  --muted: #666;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 16px auto;
+  padding: 12px;
+}
+
+/* center for login */
+.center-vertical { display:flex; align-items:center; justify-content:center; height:90vh; }
+
+/* small card */
+.card { background: var(--card); border-radius:8px; padding:12px; box-shadow: 0 8px 20px rgba(20,30,60,0.06); }
+.small-card { width: 320px; }
+
+/* header & navbar */
+.app-header {
+  background: white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  box-shadow: 0 6px 18px rgba(20,30,60,0.06);
+}
+.nav-controls { display:flex; gap:8px; align-items:center; }
+
+/* admin layout */
+.admin-grid { display:grid; grid-template-columns: 320px 1fr; gap:16px; margin-top: 10px; }
+.sidebar input, .sidebar select { width:100%; padding:8px; margin:6px 0 12px 0; border-radius:6px; border:1px solid #e5e9f0; }
+.button { padding:10px 14px; background:var(--accent); color:white; border:none; border-radius:8px; cursor:pointer; }
+.small-btn { padding:8px 10px; border-radius:6px; cursor:pointer; }
+
+/* main content grid */
+.main-content h2 { margin-top:0; }
+.grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap:16px;
+  margin-top: 12px;
+}
+
+/* card */
+.vehicle-card {
+  background: white;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow: 0 8px 20px rgba(20,30,60,0.06);
+  display:flex;
+  flex-direction:column;
+}
+.vehicle-card img { width:100%; height:140px; object-fit:cover; }
+.card-body { padding:10px; flex:1; }
+.card-title { font-weight:700; margin:0 0 6px 0; }
+.card-sub { color:var(--muted); margin-bottom:8px; font-size:14px;}
+.card-actions { display:flex; gap:8px; padding:10px; }
+.action { flex:1; padding:8px; border-radius:6px; border:none; cursor:pointer; }
+.action.update { background:#eaf7ff; color:#0b66b2; }
+.action.toggle { background:#fff4e6; color:#b36b00; }
+.action.delete { background:#ffeef0; color:#b41b1b; }
+
+/* responsive */
+@media (max-width:900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .admin-grid { grid-template-columns: 1fr; }
+}
+@media (max-width:520px) {
+  .grid { grid-template-columns: 1fr; }
+}
